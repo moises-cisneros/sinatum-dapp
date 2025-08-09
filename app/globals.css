@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer base {
+  :root {
+    /* Web3 Builder Theme - Light Mode */
+    --background: 220 15% 98%;
+    --foreground: 220 50% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 50% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 50% 8%;
+
+    /* Primary: Electric Purple for Web3 branding */
+    --primary: 270 95% 55%;
+    --primary-foreground: 0 0% 98%;
+
+    /* Secondary: Light gray with better contrast */
+    --secondary: 220 15% 92%;
+    --secondary-foreground: 220 50% 8%;
+
+    /* Muted: Subtle backgrounds with better contrast */
+    --muted: 220 15% 94%;
+    --muted-foreground: 220 30% 35%;
+
+    /* Accent: Bright cyan for highlights */
+    --accent: 190 95% 40%;
+    --accent-foreground: 0 0% 98%;
+
+    /* Success: Mint green for blockchain operations */
+    --success: 155 85% 30%;
+    --success-foreground: 0 0% 98%;
+
+    /* Warning: Orange for attention */
+    --warning: 35 90% 50%;
+    --warning-foreground: 0 0% 98%;
+
+    /* Destructive: Red for errors */
+    --destructive: 0 84% 55%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Borders and inputs */
+    --border: 220 15% 85%;
+    --input: 220 15% 85%;
+    --ring: 270 95% 55%;
+
+    /* Web3 specific colors */
+    --web3-purple: 270 95% 55%;
+    --web3-cyan: 190 95% 40%;
+    --web3-mint: 155 85% 30%;
+    --web3-orange: 35 90% 50%;
+    --web3-pink: 320 80% 60%;
+    --web3-blue: 220 80% 50%;
+
+    /* Chart colors */
+    --chart-1: 270 95% 55%;
+    --chart-2: 190 95% 40%;
+    --chart-3: 155 85% 30%;
+    --chart-4: 35 90% 50%;
+    --chart-5: 320 80% 60%;
+
+    --radius: 0.75rem;
+
+    /* Sidebar */
+    --sidebar-background: 220 15% 98%;
+    --sidebar-foreground: 220 50% 8%;
+    --sidebar-primary: 270 95% 55%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 220 15% 92%;
+    --sidebar-accent-foreground: 220 50% 8%;
+    --sidebar-border: 220 15% 85%;
+    --sidebar-ring: 270 95% 55%;
+  }
+
+  .dark {
+    /* Web3 Builder Theme - Dark Mode */
+    --background: 220 40% 4%;
+    --foreground: 220 15% 92%;
+    --card: 220 35% 6%;
+    --card-foreground: 220 15% 92%;
+    --popover: 220 35% 6%;
+    --popover-foreground: 220 15% 92%;
+
+    /* Primary: Brighter purple for dark backgrounds */
+    --primary: 270 100% 70%;
+    --primary-foreground: 220 40% 4%;
+
+    /* Secondary: Dark purple accent */
+    --secondary: 220 35% 10%;
+    --secondary-foreground: 220 15% 92%;
+
+    /* Muted: Subtle dark backgrounds */
+    --muted: 220 35% 8%;
+    --muted-foreground: 220 15% 65%;
+
+    /* Accent: Bright cyan for highlights */
+    --accent: 190 100% 55%;
+    --accent-foreground: 220 40% 4%;
+
+    /* Success: Brighter mint for visibility */
+    --success: 155 100% 45%;
+    --success-foreground: 220 40% 4%;
+
+    /* Warning: Brighter orange */
+    --warning: 35 100% 65%;
+    --warning-foreground: 220 40% 4%;
+
+    /* Destructive: Bright red */
+    --destructive: 0 85% 65%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Borders and inputs */
+    --border: 220 35% 15%;
+    --input: 220 35% 15%;
+    --ring: 270 100% 70%;
+
+    /* Web3 specific colors - adjusted for dark theme */
+    --web3-purple: 270 100% 70%;
+    --web3-cyan: 190 100% 55%;
+    --web3-mint: 155 100% 45%;
+    --web3-orange: 35 100% 65%;
+    --web3-pink: 320 85% 75%;
+    --web3-blue: 220 85% 65%;
+
+    /* Chart colors - adjusted for dark backgrounds */
+    --chart-1: 270 100% 70%;
+    --chart-2: 190 100% 55%;
+    --chart-3: 155 100% 45%;
+    --chart-4: 35 100% 65%;
+    --chart-5: 320 85% 75%;
+
+    /* Sidebar - dark theme */
+    --sidebar-background: 220 40% 4%;
+    --sidebar-foreground: 220 15% 92%;
+    --sidebar-primary: 270 100% 70%;
+    --sidebar-primary-foreground: 220 40% 4%;
+    --sidebar-accent: 220 35% 8%;
+    --sidebar-accent-foreground: 220 15% 92%;
+    --sidebar-border: 220 35% 15%;
+    --sidebar-ring: 270 100% 70%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Web3 specific utility classes */
+@layer utilities {
+  .bg-gradient-web3 {
+    background: linear-gradient(135deg, hsl(var(--web3-purple)) 0%, hsl(var(--web3-cyan)) 100%);
+  }
+
+  .bg-gradient-web3-alt {
+    background: linear-gradient(135deg, hsl(var(--web3-mint)) 0%, hsl(var(--web3-blue)) 100%);
+  }
+
+  .text-gradient-web3 {
+    background: linear-gradient(135deg, hsl(var(--web3-purple)) 0%, hsl(var(--web3-cyan)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .border-gradient-web3 {
+    border: 1px solid transparent;
+    background: linear-gradient(hsl(var(--background)), hsl(var(--background))) padding-box,
+      linear-gradient(135deg, hsl(var(--web3-purple)) 0%, hsl(var(--web3-cyan)) 100%) border-box;
+  }
+
+  .glow-web3 {
+    box-shadow: 0 0 20px hsl(var(--web3-purple) / 0.3);
+  }
+
+  .glow-web3-cyan {
+    box-shadow: 0 0 20px hsl(var(--web3-cyan) / 0.3);
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
