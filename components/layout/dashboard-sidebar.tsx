@@ -76,8 +76,8 @@ export function DashboardSidebar({
         <div className="hidden lg:flex w-64 flex-col border-r border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 h-screen">
             {/* Header */}
             <div className="flex items-center gap-2 px-6 py-4 border-b border-border shrink-0">
-                <div className="w-8 h-8 bg-gradient-web3 rounded-lg flex items-center justify-center">
-                    <span className="text-white font-bold text-sm">S</span>
+                <div className="w-8 h-8 flex items-center justify-center">
+                    <img src="/logo.png" alt="Sinatum" className="w-8 h-8 rounded-lg" />
                 </div>
                 <span className="font-bold text-xl">Sinatum</span>
             </div>

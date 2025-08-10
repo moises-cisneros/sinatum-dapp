@@ -40,6 +40,11 @@ function MockAuthProviderInner({ children }: { children: React.ReactNode }) {
         setAuthenticated(authService.isAuthenticated())
         setUser(authService.getUser())
         setWallets(authService.getWallets())
+        
+        // Redirigir al dashboard después del login (igual que Privy)
+        if (authService.isAuthenticated()) {
+            NavigationService.goToDashboard()
+        }
     }
 
     const handleLogout = () => {
@@ -144,11 +149,11 @@ function PrivyAuthProviderInner({ children }: { children: React.ReactNode }) {
 
 // Main Auth Provider
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-    // Temporalmente usar Mock Auth hasta resolver completamente el problema de wallets
-    const forceUseMock = true
+    // Usar la configuración del environment en lugar de forzar mock
+    const shouldUseMock = AUTH_CONFIG.PROVIDER === 'mock'
 
-    if (AuthFactory.isMockMode() || forceUseMock) {
-        console.log('🚧 Using Mock Auth Provider (temporary due to wallet provider issues)')
+    if (shouldUseMock) {
+        console.log('🚧 Using Mock Auth Provider (configured via NEXT_PUBLIC_USE_MOCK_AUTH)')
         return <MockAuthProviderInner>{children}</MockAuthProviderInner>
     }
 

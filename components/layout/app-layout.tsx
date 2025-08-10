@@ -79,8 +79,12 @@ function AppLayout({ children }: AppLayoutProps) {
         return (
             <div className="min-h-screen bg-background flex items-center justify-center">
                 <div className="text-center">
-                    <div className="w-16 h-16 bg-gradient-web3 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                        <span className="text-white font-bold text-2xl">S</span>
+                    <div className="w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <img
+                            src="/logo.png"
+                            alt="Sinatum"
+                            className="w-16 h-16 object-contain"
+                        />
                     </div>
                     <h2 className="text-2xl font-bold mb-4 text-foreground">Cargando...</h2>
                     <p className="text-muted-foreground">
@@ -95,8 +99,12 @@ function AppLayout({ children }: AppLayoutProps) {
         return (
             <div className="min-h-screen bg-background flex items-center justify-center">
                 <div className="text-center max-w-md">
-                    <div className="w-16 h-16 bg-gradient-web3 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                        <span className="text-white font-bold text-2xl">S</span>
+                    <div className="w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <img
+                            src="/logo.png"
+                            alt="Sinatum"
+                            className="w-16 h-16 object-contain"
+                        />
                     </div>
                     <h2 className="text-2xl font-bold mb-4 text-foreground">Acceso Requerido</h2>
                     <p className="text-muted-foreground mb-6">

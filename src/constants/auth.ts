@@ -3,8 +3,7 @@ export type AuthProvider = 'mock' | 'privy'
 
 // Environment configuration
 export const AUTH_CONFIG = {
-    PROVIDER: (process.env.NODE_ENV === 'development' &&
-        process.env.NEXT_PUBLIC_USE_MOCK_AUTH === 'true') ? 'mock' : 'privy',
+    PROVIDER: process.env.NEXT_PUBLIC_USE_MOCK_AUTH === 'true' ? 'mock' : 'privy',
     PRIVY_APP_ID: process.env.NEXT_PUBLIC_PRIVY_APP_ID,
     MOCK_AUTO_LOGIN_DELAY: 500, // Reducido de 1000ms para mejor UX
 } as const

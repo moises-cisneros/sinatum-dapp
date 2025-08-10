@@ -14,8 +14,8 @@ export default function LandingPage() {
       <header className="border-b border-border bg-background/80 backdrop-blur-sm sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-gradient-web3 rounded-xl flex items-center justify-center">
-              <span className="text-white font-bold text-lg">S</span>
+            <div className="w-10 h-10 flex items-center justify-center">
+              <img src="/logo.png" alt="Sinatum" className="w-10 h-10 rounded-xl" />
             </div>
             <div>
               <span className="text-2xl font-bold text-gradient-web3">
@@ -340,8 +340,8 @@ export default function LandingPage() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             <div>
               <div className="flex items-center space-x-3 mb-4">
-                <div className="w-10 h-10 bg-gradient-web3 rounded-xl flex items-center justify-center">
-                  <span className="text-white font-bold text-lg">S</span>
+                <div className="w-10 h-10 flex items-center justify-center">
+                  <img src="/logo.png" alt="Sinatum" className="w-10 h-10 rounded-xl" />
                 </div>
                 <div>
                   <span className="text-xl font-bold text-foreground">Sinatum</span>

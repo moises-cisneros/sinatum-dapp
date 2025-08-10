@@ -71,8 +71,8 @@ export function MobileHeader({
 
                 {/* Logo */}
                 <div className="flex items-center gap-2">
-                    <div className="w-7 h-7 bg-gradient-web3 rounded-lg flex items-center justify-center">
-                        <span className="text-white font-bold text-sm">S</span>
+                    <div className="w-7 h-7 flex items-center justify-center">
+                        <img src="/logo.png" alt="Sinatum" className="w-7 h-7 rounded-lg" />
                     </div>
                     <span className="font-bold text-lg">Sinatum</span>
                 </div>

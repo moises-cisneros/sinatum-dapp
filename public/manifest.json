@@ -1,0 +1,23 @@
+{
+    "name": "Sinatum - Web3 Builders Network",
+    "short_name": "Sinatum",
+    "description": "La red profesional donde tu reputación on-chain es tu mayor activo",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#000000",
+    "theme_color": "#8B5CF6",
+    "orientation": "portrait-primary",
+    "icons": [
+        {
+            "src": "/logo.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "/logo.png",
+            "sizes": "180x180",
+            "type": "image/png"
+        }
+    ]
+}
