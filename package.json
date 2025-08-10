@@ -6,7 +6,10 @@
     "build": "next build",
     "dev": "next dev",
     "lint": "next lint",
-    "start": "next start"
+    "start": "next start",
+    "deploy": "vercel",
+    "deploy:prod": "vercel --prod",
+    "deploy:preview": "vercel"
   },
   "dependencies": {
     "@abstract-foundation/agw-client": "latest",
