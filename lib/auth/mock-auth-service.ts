@@ -9,24 +9,20 @@ export class MockAuthService extends AuthService {
     private wallets: AuthWallet[] = []
 
     async initialize(): Promise<void> {
-        return new Promise((resolve) => {
-            setTimeout(() => {
-                this.ready = true
-                // Auto-login en mock
-                this.authenticated = true
-                this.user = MOCK_USER_DATA
-                this.wallets = [...MOCK_WALLET_DATA]
-                console.log('🚧 Mock Auth Service initialized - Auto-logged in')
-                resolve()
-            }, AUTH_CONFIG.MOCK_AUTO_LOGIN_DELAY)
-        })
-    }
-
-    async login(): Promise<void> {
+        // Login instantáneo sin delay
+        this.ready = true
         this.authenticated = true
         this.user = MOCK_USER_DATA
         this.wallets = [...MOCK_WALLET_DATA]
-        console.log('🚧 Mock login successful')
+        console.log('🚧 Mock Auth Service initialized - Auto-logged in (instant)')
+    }
+
+    async login(): Promise<void> {
+        // Login instantáneo
+        this.authenticated = true
+        this.user = MOCK_USER_DATA
+        this.wallets = [...MOCK_WALLET_DATA]
+        console.log('🚧 Mock login successful (instant)')
     }
 
     logout(): void {

@@ -9,6 +9,8 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  // Configuración para paquetes externos
+  serverExternalPackages: ['@privy-io/react-auth'],
 }
 
 export default nextConfig
