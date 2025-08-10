@@ -55,6 +55,8 @@ export function AuthButton() {
   const handleLogin = async () => {
     try {
       await login()
+      // Redirigir al dashboard después del login exitoso
+      await goToDashboard()
     } catch (error) {
       console.error('Error during login:', error)
     }

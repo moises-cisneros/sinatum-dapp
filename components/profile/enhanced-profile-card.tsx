@@ -28,9 +28,10 @@ interface Profile {
 interface EnhancedProfileCardProps {
   profile: Profile
   onProfileSelect: (profile: Profile) => void
+  onSendImpulse?: (profile: Profile) => void
 }
 
-export function EnhancedProfileCard({ profile, onProfileSelect }: EnhancedProfileCardProps) {
+export function EnhancedProfileCard({ profile, onProfileSelect, onSendImpulse }: EnhancedProfileCardProps) {
   const [showImpulseModal, setShowImpulseModal] = useState(false)
   const [shareStatus, setShareStatus] = useState<'idle' | 'copying' | 'copied'>('idle')
   const [isConnecting, setIsConnecting] = useState(false)
@@ -67,7 +68,12 @@ export function EnhancedProfileCard({ profile, onProfileSelect }: EnhancedProfil
 
   const handleImpulse = (e: React.MouseEvent) => {
     e.stopPropagation()
-    setShowImpulseModal(true)
+    if (onSendImpulse) {
+      onSendImpulse(profile)
+    } else {
+      // Fallback to internal modal
+      setShowImpulseModal(true)
+    }
   }
 
   const handleShare = async (e: React.MouseEvent) => {

@@ -47,25 +47,40 @@ export function CreateProfileModal({ open, onOpenChange, onProfileCreated }: Cre
   const handleCreateProfile = async () => {
     setIsLoading(true)
 
-    // Simular proceso de creación del NFT usando setTimeout
-    await new Promise<void>((resolve) => {
-      setTimeout(() => {
-        resolve()
-      }, 3000)
-    })
+    try {
+      // Simular proceso de creación del NFT usando setTimeout
+      await new Promise<void>((resolve) => {
+        setTimeout(() => {
+          resolve()
+        }, 3000)
+      })
 
-    setIsLoading(false)
-    onProfileCreated()
-    onOpenChange(false)
-    setStep(1)
-    setFormData({
-      name: "",
-      bio: "",
-      github: "",
-      twitter: "",
-      website: "",
-      skills: []
-    })
+      // Guardar el perfil en localStorage
+      if (typeof window !== 'undefined') {
+        const profileData = {
+          ...formData,
+          createdAt: new Date().toISOString(),
+          completed: true
+        }
+        localStorage.setItem('user_profile', JSON.stringify(profileData))
+      }
+
+      setIsLoading(false)
+      onProfileCreated()
+      onOpenChange(false)
+      setStep(1)
+      setFormData({
+        name: "",
+        bio: "",
+        github: "",
+        twitter: "",
+        website: "",
+        skills: []
+      })
+    } catch (error) {
+      console.error('Error creating profile:', error)
+      setIsLoading(false)
+    }
   }
 
   return (
@@ -80,7 +95,7 @@ export function CreateProfileModal({ open, onOpenChange, onProfileCreated }: Cre
         {step === 1 && (
           <div className="space-y-6">
             <div className="text-center">
-              <div className="w-24 h-24 bg-gradient-to-r from-purple-100 to-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="w-24 h-24 bg-gradient-web3 opacity-20 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Upload className="h-12 w-12 text-purple-600" />
               </div>
               <h3 className="text-lg font-semibold mb-2">Información Básica</h3>
@@ -162,7 +177,7 @@ export function CreateProfileModal({ open, onOpenChange, onProfileCreated }: Cre
 
             <div>
               <Label>Habilidades Seleccionadas ({formData.skills.length})</Label>
-              <div className="flex flex-wrap gap-2 mt-2 min-h-[40px] p-3 border rounded-md bg-gray-50">
+              <div className="flex flex-wrap gap-2 mt-2 min-h-[40px] p-3 border rounded-md bg-muted">
                 {formData.skills.length === 0 ? (
                   <span className="text-gray-400 text-sm">Selecciona al menos 3 habilidades</span>
                 ) : (
@@ -224,7 +239,7 @@ export function CreateProfileModal({ open, onOpenChange, onProfileCreated }: Cre
             </div>
 
             {/* Preview Card */}
-            <div className="border-2 border-dashed border-purple-200 rounded-lg p-6 bg-gradient-to-br from-purple-50 to-blue-50">
+            <div className="border-2 border-dashed border-border rounded-lg p-6 bg-muted/50">
               <div className="flex items-start gap-4 mb-4">
                 <Avatar className="h-16 w-16 border-2 border-white shadow-sm">
                   <AvatarImage src="/profile-preview.png" />

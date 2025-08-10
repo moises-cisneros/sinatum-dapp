@@ -17,7 +17,7 @@ export abstract class AuthService {
 export class NavigationService {
     static goToDashboard() {
         if (typeof window !== 'undefined') {
-            window.location.href = '/dashboard'
+            window.location.href = '/home'
         }
     }
 

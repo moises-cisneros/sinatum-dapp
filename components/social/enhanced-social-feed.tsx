@@ -146,9 +146,10 @@ const mockProfiles: Profile[] = [
 
 interface EnhancedSocialFeedProps {
   onProfileSelect: (profile: Profile) => void
+  onSendImpulse?: (profile: Profile) => void
 }
 
-export function EnhancedSocialFeed({ onProfileSelect }: EnhancedSocialFeedProps) {
+export function EnhancedSocialFeed({ onProfileSelect, onSendImpulse }: EnhancedSocialFeedProps) {
   const [searchQuery, setSearchQuery] = useState("")
   const [selectedSkills, setSelectedSkills] = useState<string[]>([])
 
@@ -238,6 +239,7 @@ export function EnhancedSocialFeed({ onProfileSelect }: EnhancedSocialFeedProps)
                 key={profile.id}
                 profile={profile}
                 onProfileSelect={onProfileSelect}
+                onSendImpulse={onSendImpulse}
               />
             ))}
           </div>
